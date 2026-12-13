@@ -1,10 +1,9 @@
-hardsofttech
+-- hardsofttech
 
 DROP DATABASE IF EXISTS hardsofttech;
 CREATE DATABASE hardsofttech CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE hardsofttech;
 
--- Entidad relacionada: propietario / cliente
 CREATE TABLE propietario (
     rut              VARCHAR(12)  NOT NULL,
     nombre_completo  VARCHAR(100) NOT NULL,
@@ -16,7 +15,6 @@ CREATE TABLE propietario (
     CONSTRAINT ck_propietario_telefono CHECK (telefono REGEXP '^[0-9]{9}$')
 ) ENGINE=InnoDB;
 
--- Elemento principal: dispositivo (superclase abstracta)
 CREATE TABLE dispositivo (
     codigo            CHAR(7)       NOT NULL,
     modelo            VARCHAR(100)  NOT NULL,
@@ -41,7 +39,6 @@ CREATE TABLE dispositivo (
 CREATE INDEX idx_dispositivo_propietario ON dispositivo (rut_propietario);
 CREATE INDEX idx_dispositivo_tipo_estado ON dispositivo (tipo, estado);
 
--- Subtipos (herencia): cada uno con sus 2 datos propios
 CREATE TABLE computador (
     codigo        CHAR(7)  NOT NULL,
     tipo_equipo   ENUM('NOTEBOOK','PC_ESCRITORIO') NOT NULL,
@@ -74,15 +71,12 @@ CREATE TABLE consola (
     CONSTRAINT ck_consola_controles CHECK (cantidad_controles BETWEEN 0 AND 4)
 ) ENGINE=InnoDB;
 
--- Vista de apoyo para la tabla principal. El costo estimado
--- NO se guarda: se calcula en el modelo (polimorfismo).
 CREATE VIEW v_dispositivos AS
 SELECT d.codigo, d.tipo, d.modelo, d.estado,
        p.rut, p.nombre_completo AS propietario
 FROM dispositivo d
 JOIN propietario p ON p.rut = d.rut_propietario;
 
--- Datos ficticios de prueba
 INSERT INTO propietario (rut, nombre_completo, telefono) VALUES
     ('12.345.678-5', 'Camila Rojas Fuentes',    '912345678'),
     ('9.876.543-3',  'Diego Muñoz Parra',       '987654321'),
