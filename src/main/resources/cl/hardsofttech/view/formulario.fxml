@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" prefWidth="540" styleClass="raiz" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.hardsofttech.controller.FormularioController">
+    <padding>
+        <Insets top="20" right="26" bottom="20" left="26"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" styleClass="titulo" text="Registrar dispositivo"/>
+
+    <Label styleClass="seccion" text="Datos del dispositivo"/>
+    <GridPane hgap="12" vgap="9">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo de dispositivo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Código de orden" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="ST-1001" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Modelo / nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtModelo" promptText="Ej: Lenovo IdeaPad 3" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Año de fabricación" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAnio" promptText="2005 a 2026" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Categoría de falla" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbFalla" maxWidth="Infinity" promptText="Seleccione..."
+                  GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción del problema" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextArea fx:id="txtDescripcion" prefRowCount="3" wrapText="true" promptText="Máximo 1.000 caracteres"
+                  GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label styleClass="seccion" text="Datos específicos del tipo"/>
+
+    <GridPane fx:id="paneComputador" hgap="12" vgap="9">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo de equipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipoEquipo" maxWidth="Infinity" promptText="Seleccione..."
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="RAM (GB)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRam" promptText="2 a 128" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="paneCelular" hgap="12" vgap="9">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Sistema operativo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbSistemaOperativo" maxWidth="Infinity" promptText="Seleccione..."
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Estado de pantalla" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbPantalla" maxWidth="Infinity" promptText="Seleccione..."
+                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="paneConsola" hgap="12" vgap="9">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Marca" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbMarca" maxWidth="Infinity" promptText="Seleccione..."
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Controles incluidos" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtControles" promptText="0 a 4" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label styleClass="seccion" text="Propietario"/>
+    <GridPane hgap="12" vgap="9">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="12.345.678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Teléfono (9 dígitos)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="lblMensaje" styleClass="mensaje-error" wrapText="true" maxWidth="Infinity"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar"/>
+        <Button fx:id="btnGuardar" text="Guardar" styleClass="boton-primario" defaultButton="true"
+                onAction="#onGuardar"/>
+    </HBox>
+</VBox>
